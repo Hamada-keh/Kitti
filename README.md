@@ -1,5 +1,11 @@
-# Ladybird
+# Kitty
 
+- Compartmentalization
+- Speed
+
+
+
+based on:
 [Ladybird](https://ladybird.org) is a truly independent web browser, using a novel engine based on web standards.
 
 > [!IMPORTANT]
