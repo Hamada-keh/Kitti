@@ -319,16 +319,16 @@ static constexpr StringView theme_preference_to_string(ThemePreference preferenc
     VERIFY_NOT_REACHED();
 }
 
-static constexpr Optional<ThemePreference> theme_preference_from_string(StringView preference)
-{
-    if (preference == "system"sv)
-        return ThemePreference::System;
-    if (preference == "light"sv)
-        return ThemePreference::Light;
-    if (preference == "dark"sv)
-        return ThemePreference::Dark;
-    return {};
-}
+// static constexpr Optional<ThemePreference> theme_preference_from_string(StringView preference)
+// {
+//     if (preference == "system"sv)
+//         return ThemePreference::System;
+//     if (preference == "light"sv)
+//         return ThemePreference::Light;
+//     if (preference == "dark"sv)
+//         return ThemePreference::Dark;
+//     return {};
+// }
 
 static constexpr StringView color_theme_to_string(ColorTheme theme)
 {
@@ -1174,14 +1174,14 @@ Appearance Settings::parse_appearance(JsonValue const& settings)
         if (auto parsed = bookmarks_bar_position_from_string(*show_bookmarks_bar); parsed.has_value())
             appearance.show_bookmarks_bar = *parsed;
     }
-    if (auto interface_theme = settings.as_object().get_string(INTERFACE_THEME_KEY); interface_theme.has_value()) {
-        if (auto parsed = theme_preference_from_string(*interface_theme); parsed.has_value())
-            appearance.interface_theme = *parsed;
-    }
-    if (auto website_color_scheme = settings.as_object().get_string(WEBSITE_COLOR_SCHEME_KEY); website_color_scheme.has_value()) {
-        if (auto parsed = theme_preference_from_string(*website_color_scheme); parsed.has_value())
-            appearance.website_color_scheme = *parsed;
-    }
+    // if (auto interface_theme = settings.as_object().get_string(INTERFACE_THEME_KEY); interface_theme.has_value()) {
+    //     if (auto parsed = theme_preference_from_string(*interface_theme); parsed.has_value())
+    //         appearance.interface_theme = *parsed;
+    // }
+    // if (auto website_color_scheme = settings.as_object().get_string(WEBSITE_COLOR_SCHEME_KEY); website_color_scheme.has_value()) {
+    //     if (auto parsed = theme_preference_from_string(*website_color_scheme); parsed.has_value())
+    //         appearance.website_color_scheme = *parsed;
+    // }
     if (auto color_theme = settings.as_object().get_string(COLOR_THEME_KEY); color_theme.has_value()) {
         if (auto parsed = color_theme_from_string(*color_theme); parsed.has_value())
             appearance.color_theme = *parsed;
@@ -1192,6 +1192,8 @@ Appearance Settings::parse_appearance(JsonValue const& settings)
 
 void Settings::set_appearance(Appearance appearance)
 {
+    appearance.interface_theme = ThemePreference::Dark;
+    appearance.website_color_scheme = ThemePreference::Dark;
     m_appearance = appearance;
     persist_settings();
 

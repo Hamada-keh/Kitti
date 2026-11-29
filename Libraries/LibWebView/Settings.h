@@ -69,9 +69,9 @@ struct Appearance {
     bool show_sidebar_button { true };
     bool show_menu_bar { false };
     bool always_show_scrollbars { false };
-    ShowBookmarksBar show_bookmarks_bar { ShowBookmarksBar::Never };
-    ThemePreference interface_theme { ThemePreference::System };
-    ThemePreference website_color_scheme { ThemePreference::System };
+    ShowBookmarksBar show_bookmarks_bar { ShowBookmarksBar::OnHover };
+    ThemePreference interface_theme { ThemePreference::Dark }; // Browser theme
+    ThemePreference website_color_scheme { ThemePreference::Dark }; // Websites theme
     ColorTheme color_theme { ColorTheme::Neutral };
 };
 

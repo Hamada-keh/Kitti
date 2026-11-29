@@ -65,7 +65,7 @@ public:
     Action& report_website_issue_action() { return *m_report_website_issue_action; }
 
     Menu& zoom_menu() { return *m_zoom_menu; }
-    Menu& color_scheme_menu() { return *m_color_scheme_menu; }
+    // Menu& color_scheme_menu() { return *m_color_scheme_menu; }
     Menu& contrast_menu() { return *m_contrast_menu; }
     Menu& motion_menu() { return *m_motion_menu; }
     Menu& history_menu() { return *m_history_menu; }
@@ -80,7 +80,7 @@ private:
 
     void create_debug_menu(PageOptions const&);
     void update_force_dark_action();
-    void update_website_color_scheme_actions();
+    // void update_website_color_scheme_actions();
     void update_vertical_tabs_action();
 
     RefPtr<Action> m_navigate_back_action;
@@ -116,7 +116,7 @@ private:
     RefPtr<Action> m_block_pop_ups_action;
 
     RefPtr<Menu> m_zoom_menu;
-    RefPtr<Menu> m_color_scheme_menu;
+    // RefPtr<Menu> m_color_scheme_menu;
     RefPtr<Menu> m_contrast_menu;
     RefPtr<Menu> m_motion_menu;
     RefPtr<Menu> m_history_menu;

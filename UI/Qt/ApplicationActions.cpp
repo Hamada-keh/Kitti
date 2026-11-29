@@ -169,19 +169,19 @@ ApplicationActions::ApplicationActions(PageOptions const& options)
         settings.set_force_dark_for_host(view.current_host_for_settings(), !settings.force_dark_for_host(view.current_host_for_settings()));
     }));
 
-    auto set_website_color_scheme = [](WebView::ThemePreference color_scheme) {
-        return [color_scheme] {
-            auto appearance = Application::settings().appearance();
-            appearance.website_color_scheme = color_scheme;
-            Application::settings().set_appearance(appearance);
-        };
-    };
-
-    m_color_scheme_menu = Menu::create_group("Color Scheme"sv);
-    m_color_scheme_menu->add_action(Action::create_checkable("Auto"sv, ActionID::PreferredColorScheme, set_website_color_scheme(WebView::ThemePreference::System)));
-    m_color_scheme_menu->add_action(Action::create_checkable("Dark"sv, ActionID::PreferredColorScheme, set_website_color_scheme(WebView::ThemePreference::Dark)));
-    m_color_scheme_menu->add_action(Action::create_checkable("Light"sv, ActionID::PreferredColorScheme, set_website_color_scheme(WebView::ThemePreference::Light)));
-    update_website_color_scheme_actions();
+//     auto set_website_color_scheme = [](WebView::ThemePreference color_scheme) {
+//         return [color_scheme] {
+//             auto appearance = Application::settings().appearance();
+//             appearance.website_color_scheme = color_scheme;
+//             Application::settings().set_appearance(appearance);
+//         };
+//     };
+//
+//     m_color_scheme_menu = Menu::create_group("Color Scheme"sv);
+//     m_color_scheme_menu->add_action(Action::create_checkable("Auto"sv, ActionID::PreferredColorScheme, set_website_color_scheme(WebView::ThemePreference::System)));
+//     m_color_scheme_menu->add_action(Action::create_checkable("Dark"sv, ActionID::PreferredColorScheme, set_website_color_scheme(WebView::ThemePreference::Dark)));
+//     m_color_scheme_menu->add_action(Action::create_checkable("Light"sv, ActionID::PreferredColorScheme, set_website_color_scheme(WebView::ThemePreference::Light)));
+//     update_website_color_scheme_actions();
 
     auto set_contrast = [](Web::CSS::PreferredContrast contrast) {
         return [contrast] { HubConnection::the().async_set_preferred_contrast(contrast); };
@@ -393,13 +393,13 @@ void ApplicationActions::devtools_enabled_changed(bool enabled)
     m_toggle_devtools_action->set_text(enabled ? "Disable DevTools"sv : "Enable DevTools"sv);
 }
 
-void ApplicationActions::update_website_color_scheme_actions()
-{
-    auto preference = Application::settings().appearance().website_color_scheme;
-    auto index = preference == WebView::ThemePreference::System ? 0 : preference == WebView::ThemePreference::Dark ? 1
-                                                                                                                   : 2;
-    m_color_scheme_menu->items()[index].get<NonnullRefPtr<Action>>()->set_checked(true);
-}
+// void ApplicationActions::update_website_color_scheme_actions()
+// {
+//     auto preference = Application::settings().appearance().website_color_scheme;
+//     auto index = preference == WebView::ThemePreference::System ? 0 : preference == WebView::ThemePreference::Dark ? 1
+//                                                                                                                    : 2;
+//     m_color_scheme_menu->items()[index].get<NonnullRefPtr<Action>>()->set_checked(true);
+// }
 
 void ApplicationActions::update_vertical_tabs_action()
 {
@@ -414,7 +414,7 @@ void ApplicationActions::update_vertical_tabs_action()
 void ApplicationActions::appearance_changed()
 {
     m_toggle_menu_bar_action->set_checked(Application::settings().appearance().show_menu_bar);
-    update_website_color_scheme_actions();
+    // update_website_color_scheme_actions();
 }
 
 void ApplicationActions::content_settings_changed()

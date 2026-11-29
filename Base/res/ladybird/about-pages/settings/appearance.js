@@ -6,8 +6,8 @@ const showMenuBarGroup = document.querySelector("#show-menu-bar-group");
 const windowDecorations = document.querySelector("#use-client-side-window-decorations");
 const windowDecorationsGroup = document.querySelector("#window-decorations-group");
 const showBookmarksBar = document.querySelector("#show-bookmarks-bar");
-const interfaceTheme = document.querySelector("#interface-theme");
-const websiteColorScheme = document.querySelector("#website-color-scheme");
+// const interfaceTheme = document.querySelector("#interface-theme");
+// const websiteColorScheme = document.querySelector("#website-color-scheme");
 const colorTheme = document.querySelector("#color-theme");
 
 const WINDOW_DECORATIONS_VARIABLE = "ui.window.use_client_side_decorations";
@@ -46,8 +46,8 @@ const loadSettings = settings => {
     showMenuBar.checked = !!APPEARANCE.showMenuBar;
     alwaysShowScrollbars.checked = !!APPEARANCE.alwaysShowScrollbars;
     showBookmarksBar.value = APPEARANCE.showBookmarksBar || "never";
-    setSegmentedValue(interfaceTheme, APPEARANCE.interfaceTheme || "system");
-    setSegmentedValue(websiteColorScheme, APPEARANCE.websiteColorScheme || "system");
+    // setSegmentedValue(interfaceTheme, APPEARANCE.interfaceTheme || "system");
+    // setSegmentedValue(websiteColorScheme, APPEARANCE.websiteColorScheme || "system");
     setSegmentedValue(colorTheme, APPEARANCE.colorTheme || "neutral");
 };
 
@@ -87,20 +87,20 @@ showBookmarksBar.addEventListener("change", () => {
     saveAppearance();
 });
 
-interfaceTheme.addEventListener("change", () => {
-    APPEARANCE.interfaceTheme = segmentedValue(interfaceTheme);
-    saveAppearance();
-});
+// interfaceTheme.addEventListener("change", () => {
+//     APPEARANCE.interfaceTheme = segmentedValue(interfaceTheme);
+//     saveAppearance();
+// });
 
 colorTheme.addEventListener("change", () => {
     APPEARANCE.colorTheme = segmentedValue(colorTheme);
     saveAppearance();
 });
 
-websiteColorScheme.addEventListener("change", () => {
-    APPEARANCE.websiteColorScheme = segmentedValue(websiteColorScheme);
-    saveAppearance();
-});
+// websiteColorScheme.addEventListener("change", () => {
+//     APPEARANCE.websiteColorScheme = segmentedValue(websiteColorScheme);
+//     saveAppearance();
+// });
 
 document.addEventListener("WebUIMessage", event => {
     if (event.detail.name === "loadFeatures") {
